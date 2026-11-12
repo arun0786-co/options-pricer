@@ -42,11 +42,11 @@ monthly expiries from 8 to 246 days.
 
 | Contract | Closed form | Tree | Monte Carlo | MC std error |
 |---|---|---|---|---|
-| European call | 266.554 | 266.581 | 266.317 | 0.131 |
-| European put | 187.292 | 187.318 | 187.054 | 0.131 |
-| American put | | 193.152 | 191.923 | 0.537 |
-| Down-and-out call, barrier 7,325, watched continuously | 223.604 | | 223.436 | 0.819 |
-| Same, watched once a day | | | 234.862 | 0.831 |
+| European call | 266.512 | 266.539 | 266.275 | 0.131 |
+| European put | 187.250 | 187.277 | 187.013 | 0.131 |
+| American put | | 193.110 | 191.879 | 0.537 |
+| Down-and-out call, barrier 7,325, watched continuously | 223.587 | | 223.420 | 0.819 |
+| Same, watched once a day | | | 234.837 | 0.831 |
 
 - The three methods agree on European options to within Monte Carlo error.
 - Early exercise adds 5.86 to the put (3.1%).

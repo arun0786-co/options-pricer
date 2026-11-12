@@ -1,0 +1,20 @@
+[project]
+name = "optx"
+version = "0.1.0"
+description = "option pricing (black-scholes, binomial, monte carlo, barriers) and an arbitrage-checked svi volatility surface from s&p 500 index options"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "yfinance"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["optx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

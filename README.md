@@ -76,9 +76,9 @@ monthly expiries from 8 to 246 days.
 
 ```
 uv venv && uv pip install -e ".[dev]"
+.venv/bin/python -m optx.market     # save the current chain to snapshot/ (market hours give better quotes)
 .venv/bin/python -m optx            # fit the surface and write results/
-.venv/bin/python -m optx.market     # take a new snapshot (market hours give better quotes)
-.venv/bin/python -m pytest
+.venv/bin/python -m pytest          # the surface tests skip until there is a snapshot
 ```
 
 ## Limits
@@ -86,7 +86,10 @@ uv venv && uv pip install -e ".[dev]"
 - The data is the S&P 500, not the Nifty. NSE does not allow automated downloads of its
   option chain. `market.clean` takes any chain with strike, bid, ask, type and expiry, so
   a chain saved by hand from the NSE site works after renaming columns.
-- Quotes are a single Yahoo Finance snapshot, delayed, with no trade sizes.
+- Quotes are a single Yahoo Finance snapshot, delayed, with no trade sizes. The snapshot
+  isn't in the repo (Yahoo's data is for personal use), so a new one gives that day's
+  surface, not the one in `results/`. A chain taken on 16 November 2026 passed the same 27
+  tests.
 - SVI is fitted expiry by expiry and interpolated linearly in total variance. That keeps
   the calendar check valid at the fitted expiries but does not guarantee it in between.
 - Barrier and American prices use one flat volatility, not the surface (no local or

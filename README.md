@@ -22,23 +22,27 @@ Results: [results/report.md](results/report.md)
 S&P 500 options, 12 November 2026, spot 7,635. 5,352 quotes downloaded, 2,163 kept, eight
 monthly expiries from 8 to 246 days.
 
-**Surface**
+### Surface
 
-- Fit error is 0.12 to 0.18 vol points RMSE for seven expiries and 0.37 for the 8-day one.
-- At-the-money vol rises from 13.7% at one month to 16.0% at eight months. Skew is
-  negative everywhere and flattens with maturity (-1.09 at 8 days, -0.35 at 246 days).
-- No calendar arbitrage between any neighbouring expiries.
-- **A plain least-squares fit is not arbitrage free.** It matches every quote and still
-  implies a negative probability density just beyond the last quoted call strike: 675
-  bad points on a 601-point grid across seven of eight expiries. With a penalty on
-  negative density the count is 0, and the fit error rises by about 0.02 vol points.
-- Only 12% to 24% of quotes have the fitted vol inside the bid-ask. Five parameters per
-  expiry cannot match a market quoted to a tenth of a vol point. This surface is good
-  enough to price and risk-manage with, not to make markets from.
+Fit error is 0.12 to 0.18 vol points RMSE for seven expiries and 0.37 for the 8-day one.
+At-the-money vol rises from 13.7% at one month to 16.0% at eight months. Skew is negative
+everywhere and flattens with maturity (-1.09 at 8 days, -0.35 at 246 days), and there's no
+calendar arbitrage between any neighbouring expiries.
+
+A plain least-squares fit isn't arbitrage free. It matches every quote and still implies a
+negative probability density just beyond the last quoted call strike: 675 bad points on a
+601-point grid across seven of eight expiries. With a penalty on negative density the count
+drops to 0, and the fit error rises by about 0.02 vol points.
+
+Only 12% to 24% of quotes have the fitted vol inside the bid-ask. Five parameters per expiry
+can't match a market quoted to a tenth of a vol point, so this surface is good enough to price
+and risk-manage with, but I wouldn't make markets from it.
 
 ![smiles](results/smiles.png)
 
-**Pricers** (three-month option, strike 7,625, vol 14.87% from the surface)
+### Pricers
+
+Three-month option, strike 7,625, vol 14.87% from the surface:
 
 | Contract | Closed form | Tree | Monte Carlo | MC std error |
 |---|---|---|---|---|
@@ -48,14 +52,13 @@ monthly expiries from 8 to 246 days.
 | Down-and-out call, barrier 7,325, watched continuously | 223.587 | | 223.420 | 0.819 |
 | Same, watched once a day | | | 234.837 | 0.831 |
 
-- The three methods agree on European options to within Monte Carlo error.
-- Early exercise adds 5.86 to the put (3.1%).
-- Watching a barrier daily and not continuously is worth 11.3 (5%). A simulation that
-  checks the barrier only at its time steps prices the wrong contract; the Brownian
-  bridge correction fixes it at 63 steps.
-- Longstaff-Schwartz comes in 1.2 below the tree. That is its known low bias: the
-  regression gives an exercise rule that is slightly worse than the best one.
-- The control variate cuts Monte Carlo standard error by about 2.7 times for the same paths.
+The three methods agree on European options to within Monte Carlo error. Early exercise adds
+5.86 to the put (3.1%). Watching a barrier once a day instead of continuously is worth 11.3
+(5%); a simulation that only checks the barrier at its time steps prices the wrong contract,
+and the Brownian bridge correction fixes that at 63 steps. Longstaff-Schwartz comes in 1.2
+below the tree, which is its known low bias (the regression gives an exercise rule slightly
+worse than the best one). The control variate cuts the Monte Carlo standard error by about 2.7
+times for the same paths.
 
 ![convergence](results/convergence.png)
 

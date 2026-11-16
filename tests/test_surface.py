@@ -1,12 +1,19 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from optx import market, surface, svi
 from optx.report import run
 
+needs_snapshot = pytest.mark.skipif(not Path("snapshot/chain.csv").exists(),
+                                    reason="needs snapshot/, run python -m optx.market")
+
 
 @pytest.fixture(scope="module")
 def surf():
+    if not Path("snapshot/chain.csv").exists():
+        pytest.skip("needs snapshot/, run python -m optx.market")
     chain, meta = market.load()
     return surface.build(market.clean(chain, meta)), meta
 
@@ -39,6 +46,7 @@ def test_interpolation_hits_the_slices_and_stays_between(surf):
     assert min(w0, w1) <= mid <= max(w0, w1)
 
 
+@needs_snapshot
 def test_report_runs(tmp_path):
     s, prices = run(out_dir=tmp_path, log=lambda *_: None)
     assert (tmp_path / "report.md").exists() and (tmp_path / "smiles.png").exists()
